@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Спортивное питание</title>
+  <style>
+    :root {
+      --yellow: #ffcc00;
+      --black: #000;
+      --white: #fff;
+      --gray: #f5f5f5;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Arial", sans-serif;
+      background-color: var(--white);
+      color: var(--black);
+      transition: 0.3s;
+    }
+
+    body.dark {
+      background-color: #111;
+      color: var(--white);
+    }
+
+    header {
+      background-color: var(--black);
+      color: var(--yellow);
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .lang-buttons, .top-buttons {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .lang-btn, .theme-btn {
+      background: var(--yellow);
+      color: var(--black);
+      border: none;
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .lang-btn:hover, .theme-btn:hover {
+      background: #ffd633;
+    }
+
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 40px 20px;
+      background-color: var(--gray);
+    }
+
+    body.dark .menu {
+      background-color: #222;
+    }
+
+    .item {
+      background-color: var(--white);
+      border: 2px solid var(--yellow);
+      border-radius: 10px;
+      padding: 20px;
+      width: 220px;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    body.dark .item {
+      background-color: #333;
+    }
+
+    .item:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 10px rgba(255, 204, 0, 0.6);
+    }
+
+    .buy-btn {
+      background: var(--yellow);
+      border: none;
+      padding: 10px 15px;
+      margin-top: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .buy-btn:hover {
+      background: #ffd633;
+    }
+
+    footer {
+      background-color: var(--black);
+      color: var(--white);
+      text-align: center;
+      padding: 20px;
+    }
+
+    .phone {
+      color: var(--yellow);
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .phone:hover {
+      text-decoration: underline;
+    }
+
+    /* Таймер скидки */
+    .discount {
+      background-color: var(--yellow);
+      color: var(--black);
+      text-align: center;
+      padding: 15px;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    /* Калькулятор */
+    .calc {
+      text-align: center;
+      margin: 30px auto;
+      padding: 20px;
+      max-width: 400px;
+      border: 2px solid var(--yellow);
+      border-radius: 10px;
+    }
+
+    .calc input, .calc select {
+      padding: 10px;
+      margin: 10px;
+      width: 80%;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .calc button {
+      background: var(--yellow);
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .calc button:hover {
+      background: #ffd633;
+    }
+
+    .calc-result {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    /* Отзывы */
+    .reviews {
+      background-color: var(--gray);
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    body.dark .reviews {
+      background-color: #222;
+    }
+
+    .review {
+      max-width: 300px;
+      margin: 10px auto;
+      border-left: 4px solid var(--yellow);
+      padding: 10px;
+      font-style: italic;
+    }
+
+    .review span {
+      display: block;
+      margin-top: 5px;
+      font-weight: bold;
+      color: var(--yellow);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="title">Спортивное питание</h1>
+    <div class="top-buttons">
+      <div class="lang-buttons">
+        <button class="lang-btn" onclick="setLang('kz')">🇰🇿 Қазақша</button>
+        <button class="lang-btn" onclick="setLang('ru')">🇷🇺 Русский</button>
+      </div>
+      <button class="theme-btn" onclick="toggleTheme()">🌙 / ☀️</button>
+    </div>
+  </header>
+
+  <div class="discount" id="discount-text">
+    🔥 Скидка 10% действует ещё: <span id="timer">00:00:00</span>
+  </div>
+
+  <section class="menu">
+    <div class="item">
+      <h3 id="protein-name">Протеин</h3>
+      <p id="protein-price">15 000 ₸ / 1 кг</p>
+      <button class="buy-btn" onclick="buy('Протеин')">Купить</button>
+    </div>
+    <div class="item">
+      <h3 id="creatine-name">Креатин</h3>
+      <p id="creatine-price">12 000 ₸ / 1 кг</p>
+      <button class="buy-btn" onclick="buy('Креатин')">Купить</button>
+    </div>
+    <div class="item">
+      <h3 id="gainer-name">Гейнер</h3>
+      <p id="gainer-price">20 000 ₸ / 1 кг</p>
+      <button class="buy-btn" onclick="buy('Гейнер')">Купить</button>
+    </div>
+    <div class="item">
+      <h3 id="arginine-name">Аргинин</h3>
+      <p id="arginine-price">10 000 ₸ / 1 кг</p>
+      <button class="buy-btn" onclick="buy('Аргинин')">Купить</button>
+    </div>
+    <div class="item">
+      <h3 id="bcaa-name">BCAA Витамины</h3>
+      <p id="bcaa-price">9 000 ₸ / 1 кг</p>
+      <button class="buy-btn" onclick="buy('BCAA')">Купить</button>
+    </div>
+  </section>
+
+  <section class="calc">
+    <h3 id="calc-title">Подбор спортивного питания</h3>
+    <input type="number" id="weight" placeholder="Ваш вес (кг)">
+    <select id="goal">
+      <option value="gain">Набор массы</option>
+      <option value="lose">Похудение</option>
+    </select>
+    <button onclick="calculate()">Подобрать</button>
+    <div class="calc-result" id="calc-result"></div>
+  </section>
+
+  <section class="reviews">
+    <h3 id="review-title">Отзывы клиентов</h3>
+    <div class="review">"Отличный протеин, результат уже через неделю!"<span>- Азамат</span></div>
+    <div class="review">"Хорошие цены и качество. Заказываю уже третий раз."<span>- Данил</span></div>
+    <div class="review">"BCAA реально помогают восстановиться быстрее."<span>- Ербол</span></div>
+  </section>
+
+  <footer>
+    <p id="footer-text">Позвоните нам:</p>
+    <a class="phone" href="tel:+77750576263" id="phone">8 775 057 62 63</a><br>
+    <a class="phone" href="https://wa.me/77750576263" target="_blank">💬 WhatsApp</a>
+  </footer>
+
+  <script>
+    let lang = 'ru';
+
+    function setLang(l) {
+      lang = l;
+      if (l === 'kz') {
+        document.getElementById('title').innerText = 'Спорттық тағам';
+        document.getElementById('discount-text').innerHTML = '🔥 10% жеңілдік аяқталуға дейін: <span id="timer"></span>';
+        document.getElementById('calc-title').innerText = 'Спорттық тағам таңдау';
+        document.getElementById('review-title').innerText = 'Клиенттердің пікірлері';
+        document.getElementById('footer-text').innerText = 'Бізге қоңырау шалыңыз:';
+      } else {
+        document.getElementById('title').innerText = 'Спортивное питание';
+        document.getElementById('discount-text').innerHTML = '🔥 Скидка 10% действует ещё: <span id="timer"></span>';
+        document.getElementById('calc-title').innerText = 'Подбор спортивного питания';
+        document.getElementById('review-title').innerText = 'Отзывы клиентов';
+        document.getElementById('footer-text').innerText = 'Позвоните нам:';
+      }
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('dark');
+    }
+
+    // Таймер обратного отсчёта
+    function startTimer(duration) {
+      let timer = duration, hours, minutes, seconds;
+      setInterval(() => {
+        hours = parseInt(timer / 3600, 10);
+        minutes = parseInt((timer % 3600) / 60, 10);
+        seconds = parseInt(timer % 60, 10);
+        hours = hours < 10 ? "0" + hours : hours;
+        minutes = minutes < 10 ? "0" + minutes : minutes;
+        seconds = seconds < 10 ? "0" + seconds : seconds;
+        document.getElementById('timer').textContent = `${hours}:${minutes}:${seconds}`;
+        if (--timer < 0) timer = duration;
+      }, 1000);
+    }
+    startTimer(3600); // 1 час
+
+    function calculate() {
+      const weight = document.getElementById('weight').value;
+      const goal = document.getElementById('goal').value;
+      const result = document.getElementById('calc-result');
+      if (!weight) return result.innerText = lang === 'kz' ? 'Салмағыңызды енгізіңіз!' : 'Введите ваш вес!';
+      if (goal === 'gain') {
+        result.innerText = lang === 'kz'
+          ? 'Сізге Гейнер мен BCAA лайықты 💪'
+          : 'Вам подойдёт Гейнер и BCAA 💪';
+      } else {
+        result.innerText = lang === 'kz'
+          ? 'Сізге Протеин мен Аргинин жарайды 🔥'
+          : 'Вам подойдёт Протеин и Аргинин 🔥';
+      }
+    }
+
+    function buy(product) {
+      const text = encodeURIComponent(`Салем! Хочу заказать ${product}`);
+      window.open(`https://wa.me/77750576263?text=${text}`, '_blank');
+    }
+  </script>
+</body>
+</html>
